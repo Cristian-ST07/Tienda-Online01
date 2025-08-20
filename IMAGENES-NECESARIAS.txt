@@ -1,0 +1,45 @@
+📸 IMÁGENES NECESARIAS PARA TU TIENDA ONLINE
+
+Carpeta: images/
+
+IMÁGENES REQUERIDAS:
+====================
+
+1. hero.jpg - Imagen de fondo del hero (1920x1080px recomendado)
+2. ropa.jpg - Categoría ropa (400x300px recomendado)
+3. zapatos.jpg - Categoría zapatos (400x300px recomendado)
+4. electronica.jpg - Categoría electrónica (400x300px recomendado)
+5. hogar.jpg - Categoría hogar (400x300px recomendado)
+6. camiseta-basica.jpg - Producto camiseta (400x400px recomendado)
+7. zapatillas-deportivas.jpg - Producto zapatillas (400x400px recomendado)
+8. smartphone-pro.jpg - Producto smartphone (400x400px recomendado)
+9. auriculares-inalambricos.jpg - Producto auriculares (400x400px recomendado)
+10. portatil-ultrabook.jpg - Producto portátil (400x400px recomendado)
+11. reloj-inteligente.jpg - Producto reloj (400x400px recomendado)
+
+IMÁGENES ADICIONALES PARA productos.html:
+==========================================
+12. product1.jpg - Producto adicional 1 (400x400px)
+13. product2.jpg - Producto adicional 2 (400x400px)
+14. product3.jpg - Producto adicional 3 (400x400px)
+15. product4.jpg - Producto adicional 4 (400x400px)
+16. product5.jpg - Producto adicional 5 (400x400px)
+17. product6.jpg - Producto adicional 6 (400x400px)
+18. product7.jpg - Producto adicional 7 (400x400px)
+19. product8.jpg - Producto adicional 8 (400x400px)
+20. product9.jpg - Producto adicional 9 (400x400px)
+21. product10.jpg - Producto adicional 10 (400x400px)
+22. product11.jpg - Producto adicional 11 (400x400px)
+23. product12.jpg - Producto adicional 12 (400x400px)
+
+INSTRUCCIONES:
+==============
+1. Descarga las imágenes de Unsplash, Pexels, o cualquier sitio de imágenes gratis
+2. Renómbralas EXACTAMENTE como se muestra arriba
+3. Colócalas en la carpeta images/
+4. Abre index.html en tu navegador
+
+NOTA: Los nombres son sensibles a mayúsculas/minúsculas. 
+Deben ser exactamente como se muestra arriba.
+
+FORMATOS ACEPTADOS: .jpg, .jpeg, .png 

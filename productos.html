@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Productos - Tienda Online</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --secondary-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --text-color: #333;
+            --light-gray: #f8f9fa;
+            --border-color: #dee2e6;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header (mismo que index.html) */
+        .top-bar {
+            background: var(--secondary-color);
+            color: white;
+            padding: 8px 0;
+            font-size: 14px;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        .logo span {
+            color: var(--secondary-color);
+        }
+
+        .search-bar {
+            flex: 1;
+            max-width: 500px;
+            margin: 0 40px;
+        }
+
+        .search-bar input {
+            width: 100%;
+            padding: 12px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            font-size: 16px;
+        }
+
+        .search-bar input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .header-actions a {
+            color: var(--text-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 500;
+        }
+
+        .header-actions a:hover {
+            color: var(--primary-color);
+        }
+
+        .cart-count {
+            background: var(--accent-color);
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .main-nav {
+            background: var(--primary-color);
+            padding: 15px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            justify-content: center;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .nav-menu a:hover {
+            color: #bdc3c7;
+        }
+
+        .nav-menu a.active {
+            color: #ecf0f1;
+            font-weight: 600;
+        }
+
+        /* Page Header */
+        .page-header {
+            background: var(--light-gray);
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 36px;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .breadcrumb {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* Products Section */
+        .products-section {
+            padding: 60px 0;
+        }
+
+        .products-container {
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 40px;
+        }
+
+        /* Filters */
+        .filters {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            height: fit-content;
+        }
+
+        .filter-section {
+            margin-bottom: 30px;
+        }
+
+        .filter-section h3 {
+            font-size: 18px;
+            margin-bottom: 15px;
+            color: var(--secondary-color);
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+        }
+
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .filter-option input[type="checkbox"] {
+            margin-right: 10px;
+        }
+
+        .filter-option label {
+            cursor: pointer;
+            color: #666;
+        }
+
+        .filter-option label:hover {
+            color: var(--primary-color);
+        }
+
+        .price-range {
+            width: 100%;
+            margin: 10px 0;
+        }
+
+        .price-inputs {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .price-inputs input {
+            width: 50%;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+        }
+
+        /* Products Grid */
+        .products-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .products-count {
+            color: #666;
+        }
+
+        .sort-select {
+            padding: 8px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background: white;
+        }
+
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .product-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            z-index: 1;
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 15px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .product-info {
+            padding: 20px;
+        }
+
+        .product-title {
+            font-size: 18px;
+            margin-bottom: 10px;
+            color: var(--secondary-color);
+        }
+
+        .product-price {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+        }
+
+        .product-description {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .add-to-cart {
+            width: 100%;
+            padding: 12px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .add-to-cart:hover {
+            background: #2980b9;
+        }
+
+        /* Pagination */
+        .pagination {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 50px;
+        }
+
+        .pagination a {
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            text-decoration: none;
+            color: var(--text-color);
+            border-radius: 5px;
+            transition: all 0.3s ease;
+        }
+
+        .pagination a:hover,
+        .pagination a.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--secondary-color);
+            color: white;
+            padding: 60px 0 20px;
+            margin-top: 80px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            color: var(--primary-color);
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: #bdc3c7;
+            text-decoration: none;
+        }
+
+        .footer-section ul li a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #34495e;
+            padding-top: 20px;
+            text-align: center;
+            color: #bdc3c7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .products-container {
+                grid-template-columns: 1fr;
+            }
+
+            .filters {
+                order: 2;
+            }
+
+            .products-header {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="container">
+            <div class="top-bar-left">
+                <span><i class="fas fa-phone"></i> +34 123 456 789</span>
+                <span style="margin-left: 20px;"><i class="fas fa-envelope"></i> info@tiendaonline.com</span>
+            </div>
+            <div class="top-bar-right">
+                <span><i class="fas fa-truck"></i> Envío gratis en pedidos superiores a 50€</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="site-header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">Tienda<span>Online</span></a>
+                
+                <div class="search-bar">
+                    <input type="text" placeholder="Buscar productos...">
+                </div>
+                
+                <div class="header-actions">
+                    <a href="#"><i class="fas fa-user"></i> Mi Cuenta</a>
+                    <a href="#"><i class="fas fa-heart"></i> Favoritos</a>
+                    <a href="#"><i class="fas fa-shopping-cart"></i> Carrito <span class="cart-count">3</span></a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="main-nav">
+        <div class="container">
+            <ul class="nav-menu">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="productos.html" class="active">Productos</a></li>
+                <li><a href="#">Ropa</a></li>
+                <li><a href="#">Zapatos</a></li>
+                <li><a href="#">Accesorios</a></li>
+                <li><a href="#">Electrónica</a></li>
+                <li><a href="#">Hogar</a></li>
+                <li><a href="#">Ofertas</a></li>
+                <li><a href="#">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1 class="page-title">Nuestros Productos</h1>
+            <div class="breadcrumb">
+                <a href="index.html">Inicio</a> > Productos
+            </div>
+        </div>
+    </section>
+
+    <!-- Products Section -->
+    <section class="products-section">
+        <div class="container">
+            <div class="products-container">
+                <!-- Filters -->
+                <aside class="filters">
+                    <div class="filter-section">
+                        <h3>Categorías</h3>
+                        <div class="filter-option">
+                            <input type="checkbox" id="ropa">
+                            <label for="ropa">Ropa (45)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="zapatos">
+                            <label for="zapatos">Zapatos (32)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="electronica">
+                            <label for="electronica">Electrónica (28)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="hogar">
+                            <label for="hogar">Hogar (15)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="accesorios">
+                            <label for="accesorios">Accesorios (23)</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Precio</h3>
+                        <input type="range" class="price-range" min="0" max="2000" value="1000">
+                        <div class="price-inputs">
+                            <input type="number" placeholder="Min" value="0">
+                            <input type="number" placeholder="Max" value="1000">
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Marca</h3>
+                        <div class="filter-option">
+                            <input type="checkbox" id="nike">
+                            <label for="nike">Nike (12)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="adidas">
+                            <label for="adidas">Adidas (8)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="apple">
+                            <label for="apple">Apple (15)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="samsung">
+                            <label for="samsung">Samsung (10)</label>
+                        </div>
+                    </div>
+
+                    <div class="filter-section">
+                        <h3>Valoración</h3>
+                        <div class="filter-option">
+                            <input type="checkbox" id="5stars">
+                            <label for="5stars">⭐⭐⭐⭐⭐ (25)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="4stars">
+                            <label for="4stars">⭐⭐⭐⭐☆ (45)</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="checkbox" id="3stars">
+                            <label for="3stars">⭐⭐⭐☆☆ (30)</label>
+                        </div>
+                    </div>
+                </aside>
+
+                <!-- Products -->
+                <main class="products-main">
+                    <div class="products-header">
+                        <div class="products-count">Mostrando 1-12 de 143 productos</div>
+                        <select class="sort-select">
+                            <option>Ordenar por: Más populares</option>
+                            <option>Precio: Menor a Mayor</option>
+                            <option>Precio: Mayor a Menor</option>
+                            <option>Nuevos primero</option>
+                            <option>Mejor valorados</option>
+                        </select>
+                    </div>
+
+                    <div class="products-grid">
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=400&h=400&fit=crop');">
+                                <div class="product-badge">Nuevo</div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Camiseta Básica Premium</h3>
+                                <div class="product-price">29,99 €</div>
+                                <p class="product-description">Camiseta de algodón 100% orgánico, perfecta para el día a día.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=400&h=400&fit=crop');">
+                                <div class="product-badge">Oferta</div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Zapatillas Deportivas</h3>
+                                <div class="product-price">89,99 €</div>
+                                <p class="product-description">Zapatillas cómodas y ligeras, ideales para running.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=400&h=400&fit=crop');">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Smartphone Pro Max</h3>
+                                <div class="product-price">899,99 €</div>
+                                <p class="product-description">El último modelo con cámara profesional y batería de larga duración.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=400&h=400&fit=crop');">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Auriculares Inalámbricos</h3>
+                                <div class="product-price">149,99 €</div>
+                                <p class="product-description">Auriculares con cancelación de ruido y sonido de alta calidad.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=400&h=400&fit=crop');">
+                                <div class="product-badge">Popular</div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Portátil Ultrabook</h3>
+                                <div class="product-price">1.299,99 €</div>
+                                <p class="product-description">Portátil ligero y potente, perfecto para trabajo y entretenimiento.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1523275335684-37898b6baf30?w=400&h=400&fit=crop');">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Reloj Inteligente</h3>
+                                <div class="product-price">299,99 €</div>
+                                <p class="product-description">Reloj con monitor de actividad física y notificaciones inteligentes.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?w=400&h=400&fit=crop');">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Cámara DSLR Profesional</h3>
+                                <div class="product-price">799,99 €</div>
+                                <p class="product-description">Cámara réflex digital con sensor de 24MP y grabación 4K.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1486401899868-0e435ed85128?w=400&h=400&fit=crop');">
+                                <div class="product-badge">Oferta</div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Consola de Videojuegos</h3>
+                                <div class="product-price">399,99 €</div>
+                                <p class="product-description">Consola de última generación con gráficos 4K y ray tracing.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=400&h=400&fit=crop');">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Paraguas Automático</h3>
+                                <div class="product-price">39,99 €</div>
+                                <p class="product-description">Paraguas con apertura automática y diseño resistente al viento.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1544716278-ca5e3f4abd8c?w=400&h=400&fit=crop');">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">E-reader Premium</h3>
+                                <div class="product-price">199,99 €</div>
+                                <p class="product-description">Lector de libros electrónicos con pantalla de alta resolución.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=400&fit=crop');">
+                                <div class="product-badge">Nuevo</div>
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Bicicleta Eléctrica</h3>
+                                <div class="product-price">1.599,99 €</div>
+                                <p class="product-description">Bicicleta eléctrica con motor de 250W y batería de 36V.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+
+                        <div class="product-card">
+                            <div class="product-image" style="background-image: url('https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=400&h=400&fit=crop');">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">Set de Pesas Ajustables</h3>
+                                <div class="product-price">89,99 €</div>
+                                <p class="product-description">Set completo de pesas ajustables de 2.5kg a 25kg.</p>
+                                <button class="add-to-cart">Añadir al Carrito</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <a href="#" class="active">1</a>
+                        <a href="#">2</a>
+                        <a href="#">3</a>
+                        <a href="#">4</a>
+                        <a href="#">5</a>
+                        <a href="#">Siguiente →</a>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Sobre Nosotros</h3>
+                    <p>Somos una tienda online comprometida con ofrecer los mejores productos a precios competitivos, con un servicio al cliente excepcional.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Enlaces Rápidos</h3>
+                    <ul>
+                        <li><a href="index.html">Inicio</a></li>
+                        <li><a href="productos.html">Productos</a></li>
+                        <li><a href="#">Ofertas</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Categorías</h3>
+                    <ul>
+                        <li><a href="#">Ropa</a></li>
+                        <li><a href="#">Zapatos</a></li>
+                        <li><a href="#">Electrónica</a></li>
+                        <li><a href="#">Hogar</a></li>
+                        <li><a href="#">Deportes</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h3>Contacto</h3>
+                    <ul>
+                        <li><i class="fas fa-map-marker-alt"></i> Calle Principal 123, Madrid</li>
+                        <li><i class="fas fa-phone"></i> +34 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> info@tiendaonline.com</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2024 Tienda Online. Todos los derechos reservados. | Desarrollado como ejemplo para GitHub</p>
+                <p style="margin-top: 10px; font-size: 16px; color: #3498db;"><strong>Este es un demo de Web Impulsa.</strong> ¿Quieres un sitio como este para tu negocio? Escríbenos al WhatsApp <a href="https://wa.me/593983749609" style="color: #27ae60; text-decoration: none;">+593 98 374 9609</a>.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Cart functionality
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', function() {
+                const cartCount = document.querySelector('.cart-count');
+                let currentCount = parseInt(cartCount.textContent);
+                cartCount.textContent = currentCount + 1;
+                
+                this.textContent = '¡Añadido!';
+                this.style.background = '#27ae60';
+                
+                setTimeout(() => {
+                    this.textContent = 'Añadir al Carrito';
+                    this.style.background = '';
+                }, 2000);
+            });
+        });
+
+        // Search functionality
+        document.querySelector('.search-bar input').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                alert('Búsqueda: ' + this.value);
+            }
+        });
+
+        // Filter functionality
+        document.querySelectorAll('.filter-option input').forEach(checkbox => {
+            checkbox.addEventListener('change', function() {
+                // Simulate filtering
+                console.log('Filter changed:', this.id, this.checked);
+            });
+        });
+    </script>
+</body>
+</html> 

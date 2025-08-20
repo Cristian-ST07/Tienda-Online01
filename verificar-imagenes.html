@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verificador de Imágenes - Tienda Online</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .image-check {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        
+        .status {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .status.success {
+            background: #27ae60;
+        }
+        
+        .status.error {
+            background: #e74c3c;
+        }
+        
+        .image-info {
+            flex: 1;
+        }
+        
+        .image-name {
+            font-weight: bold;
+            color: #333;
+        }
+        
+        .image-path {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .instructions {
+            background: #e8f4fd;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            border-left: 4px solid #3498db;
+        }
+        
+        .instructions h3 {
+            margin-top: 0;
+            color: #2980b9;
+        }
+        
+        .instructions ol {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .instructions li {
+            margin: 5px 0;
+        }
+        
+        .test-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin: 10px;
+            border: 2px solid #ddd;
+        }
+        
+        .test-image.error {
+            border-color: #e74c3c;
+        }
+        
+        .test-image.success {
+            border-color: #27ae60;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔍 Verificador de Imágenes</h1>
+        
+        <div class="instructions">
+            <h3>📋 Instrucciones</h3>
+            <ol>
+                <li><strong>Crea la carpeta:</strong> <code>mkdir images</code></li>
+                <li><strong>Descarga las imágenes</strong> de Unsplash, Pexels, etc.</li>
+                <li><strong>Renombra las imágenes</strong> exactamente como se muestra abajo</li>
+                <li><strong>Colócalas en la carpeta</strong> <code>images/</code></li>
+                <li><strong>Recarga esta página</strong> para verificar</li>
+            </ol>
+        </div>
+        
+        <h2>📸 Imágenes Requeridas</h2>
+        
+        <div id="image-checks">
+            <!-- Las verificaciones se cargarán con JavaScript -->
+        </div>
+        
+        <h2>🎯 Imágenes de Prueba</h2>
+        <div id="test-images">
+            <!-- Las imágenes de prueba se cargarán aquí -->
+        </div>
+        
+        <div class="instructions">
+            <h3>💡 Consejos</h3>
+            <ul>
+                <li>Los nombres de archivo son <strong>sensibles a mayúsculas/minúsculas</strong></li>
+                <li>Usa extensiones <strong>.jpg</strong> o <strong>.png</strong></li>
+                <li>Si una imagen no carga, verifica que el nombre sea exacto</li>
+                <li>Las imágenes deben estar en la misma carpeta que este archivo HTML</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Lista de imágenes requeridas
+        const requiredImages = [
+            { name: 'hero.jpg', description: 'Imagen de fondo del hero' },
+            { name: 'ropa.jpg', description: 'Categoría ropa' },
+            { name: 'zapatos.jpg', description: 'Categoría zapatos' },
+            { name: 'electronica.jpg', description: 'Categoría electrónica' },
+            { name: 'hogar.jpg', description: 'Categoría hogar' },
+            { name: 'camiseta-basica.jpg', description: 'Producto camiseta' },
+            { name: 'zapatillas-deportivas.jpg', description: 'Producto zapatillas' },
+            { name: 'smartphone-pro.jpg', description: 'Producto smartphone' },
+            { name: 'auriculares-inalambricos.jpg', description: 'Producto auriculares' },
+            { name: 'portatil-ultrabook.jpg', description: 'Producto portátil' },
+            { name: 'reloj-inteligente.jpg', description: 'Producto reloj' },
+            { name: 'product1.jpg', description: 'Producto adicional 1' },
+            { name: 'product2.jpg', description: 'Producto adicional 2' },
+            { name: 'product3.jpg', description: 'Producto adicional 3' },
+            { name: 'product4.jpg', description: 'Producto adicional 4' },
+            { name: 'product5.jpg', description: 'Producto adicional 5' },
+            { name: 'product6.jpg', description: 'Producto adicional 6' },
+            { name: 'product7.jpg', description: 'Producto adicional 7' },
+            { name: 'product8.jpg', description: 'Producto adicional 8' },
+            { name: 'product9.jpg', description: 'Producto adicional 9' },
+            { name: 'product10.jpg', description: 'Producto adicional 10' },
+            { name: 'product11.jpg', description: 'Producto adicional 11' },
+            { name: 'product12.jpg', description: 'Producto adicional 12' }
+        ];
+
+        // Función para verificar si una imagen existe
+        function checkImage(imagePath) {
+            return new Promise((resolve) => {
+                const img = new Image();
+                img.onload = () => resolve(true);
+                img.onerror = () => resolve(false);
+                img.src = imagePath;
+            });
+        }
+
+        // Función para crear el elemento de verificación
+        function createImageCheck(image, exists) {
+            const div = document.createElement('div');
+            div.className = 'image-check';
+            
+            const status = document.createElement('div');
+            status.className = `status ${exists ? 'success' : 'error'}`;
+            
+            const info = document.createElement('div');
+            info.className = 'image-info';
+            
+            const name = document.createElement('div');
+            name.className = 'image-name';
+            name.textContent = image.name;
+            
+            const path = document.createElement('div');
+            path.className = 'image-path';
+            path.textContent = `images/${image.name} - ${image.description}`;
+            
+            info.appendChild(name);
+            info.appendChild(path);
+            div.appendChild(status);
+            div.appendChild(info);
+            
+            return div;
+        }
+
+        // Función para crear imagen de prueba
+        function createTestImage(imagePath, exists) {
+            const img = document.createElement('img');
+            img.src = imagePath;
+            img.className = `test-image ${exists ? 'success' : 'error'}`;
+            img.alt = imagePath;
+            img.title = exists ? '✅ Imagen cargada correctamente' : '❌ Imagen no encontrada';
+            return img;
+        }
+
+        // Verificar todas las imágenes
+        async function checkAllImages() {
+            const checksContainer = document.getElementById('image-checks');
+            const testContainer = document.getElementById('test-images');
+            
+            for (const image of requiredImages) {
+                const imagePath = `images/${image.name}`;
+                const exists = await checkImage(imagePath);
+                
+                // Crear verificación
+                const checkElement = createImageCheck(image, exists);
+                checksContainer.appendChild(checkElement);
+                
+                // Crear imagen de prueba
+                const testElement = createTestImage(imagePath, exists);
+                testContainer.appendChild(testElement);
+            }
+        }
+
+        // Ejecutar verificación cuando se carga la página
+        window.addEventListener('load', checkAllImages);
+    </script>
+</body>
+</html> 
